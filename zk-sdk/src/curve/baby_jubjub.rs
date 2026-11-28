@@ -435,8 +435,11 @@ pub mod ristretto {
     }
 
     impl Zeroize for CompressedRistretto {
+        /// Wipes the underlying memory, then resets to the identity so a zeroized
+        /// value stays valid (matching `Default` and the dalek backend).
         fn zeroize(&mut self) {
             self.0.zeroize();
+            *self = Self::identity();
         }
     }
 
@@ -513,8 +516,11 @@ pub mod ristretto {
     }
 
     impl Zeroize for RistrettoPoint {
+        /// Wipes the underlying memory, then resets to the identity so a zeroized
+        /// value stays valid (matching `Default` and the dalek backend).
         fn zeroize(&mut self) {
             self.0.zeroize();
+            *self = Self::identity();
         }
     }
 
@@ -899,6 +905,20 @@ mod tests {
         let mut bytes = p.compress().0;
         bytes[31] ^= 0x40;
         assert!(CompressedRistretto(bytes).decompress().is_none());
+    }
+
+    #[test]
+    fn test_zeroize_resets_to_identity() {
+        let mut p = random_scalar() * RISTRETTO_BASEPOINT_POINT;
+        let mut c = p.compress();
+        p.zeroize();
+        c.zeroize();
+        assert!(p.is_identity());
+        assert_eq!(p, RistrettoPoint::default());
+        assert_ne!(p, RISTRETTO_BASEPOINT_POINT);
+        assert!(c.is_identity());
+        assert_eq!(c, CompressedRistretto::default());
+        assert_eq!(c.decompress(), Some(RistrettoPoint::identity()));
     }
 
     #[test]
