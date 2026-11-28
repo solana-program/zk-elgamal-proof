@@ -12,13 +12,13 @@ pub mod batched_range_proof_u64;
 
 use {
     crate::{
+        curve::traits::IsIdentity,
         encryption::pedersen::{PedersenCommitment, PedersenOpening},
         transcript::TranscriptProtocol,
         zk_elgamal_proof_program::errors::{ProofGenerationError, ProofVerificationError},
     },
     bytemuck::{bytes_of, Zeroable},
     merlin::Transcript,
-    solana_ed25519::traits::IsIdentity,
     solana_zk_elgamal_proof_interface::proof_data::{BatchedRangeProofContext, MAX_COMMITMENTS},
     solana_zk_sdk_pod::encryption::pedersen::PodPedersenCommitment,
     std::{borrow::Borrow, convert::TryInto},

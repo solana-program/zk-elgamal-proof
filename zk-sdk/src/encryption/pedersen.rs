@@ -1,16 +1,19 @@
 //! Pedersen commitment implementation using the Ristretto prime-order group.
 
 use {
-    crate::{errors::ElGamalError, random::random_scalar},
+    crate::{
+        curve::{
+            constants::{RISTRETTO_BASEPOINT_COMPRESSED, RISTRETTO_BASEPOINT_POINT},
+            ristretto::{CompressedRistretto, RistrettoPoint},
+            scalar::Scalar,
+            traits::MultiscalarMul,
+        },
+        errors::ElGamalError,
+        random::random_scalar,
+    },
     core::ops::{Add, Mul, Sub},
     serde::{Deserialize, Serialize},
     sha3::Sha3_512,
-    solana_ed25519::{
-        constants::{RISTRETTO_BASEPOINT_COMPRESSED, RISTRETTO_BASEPOINT_POINT},
-        ristretto::{CompressedRistretto, RistrettoPoint},
-        scalar::Scalar,
-        traits::MultiscalarMul,
-    },
     solana_zk_sdk_pod::encryption::{
         pedersen::PodPedersenCommitment, PEDERSEN_COMMITMENT_LEN, PEDERSEN_OPENING_LEN,
     },
@@ -466,10 +469,15 @@ mod tests {
         // These bytes have the correct length (32) but do not represent a valid
         // point on the curve. This is the compressed form of the point of order 4,
         // which is invalid in the Ristretto group.
+        #[cfg(not(feature = "baby_jubjub_backend"))]
         let invalid_bytes = [
             1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
             0, 0, 0,
         ];
+        // For Baby JubJub, all-zero bytes encode the order-4 point `(1, 0)`, which lies outside
+        // the prime-order subgroup.
+        #[cfg(feature = "baby_jubjub_backend")]
+        let invalid_bytes = [0u8; 32];
 
         assert_eq!(PedersenCommitment::from_bytes(&invalid_bytes), None);
     }

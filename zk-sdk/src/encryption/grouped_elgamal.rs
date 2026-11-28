@@ -14,6 +14,7 @@
 
 use {
     crate::{
+        curve::scalar::Scalar,
         encryption::{
             discrete_log::DiscreteLog,
             elgamal::{DecryptHandle, ElGamalCiphertext, ElGamalPubkey, ElGamalSecretKey},
@@ -21,7 +22,6 @@ use {
         },
         errors::ElGamalError,
     },
-    solana_ed25519::scalar::Scalar,
     solana_zk_sdk_pod::{
         encryption::grouped_elgamal::{
             PodGroupedElGamalCiphertext2Handles, PodGroupedElGamalCiphertext3Handles,

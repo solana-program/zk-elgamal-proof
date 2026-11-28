@@ -12,8 +12,16 @@ edition = { workspace = true }
 [lib]
 crate-type = ["rlib"]
 
+[features]
+# Experimental: replace the Ristretto/Curve25519 backend with Baby JubJub (arkworks).
+baby_jubjub_backend = ["dep:ark-ec", "dep:ark-ed-on-bn254", "dep:ark-ff", "dep:ark-serialize"]
+
 [dependencies]
 aes-gcm-siv = { workspace = true }
+ark-ec = { workspace = true, optional = true }
+ark-ed-on-bn254 = { workspace = true, optional = true }
+ark-ff = { workspace = true, optional = true }
+ark-serialize = { workspace = true, optional = true }
 base64 = { workspace = true }
 bytemuck = { workspace = true }
 getrandom = { workspace = true }
