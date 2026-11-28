@@ -40,3 +40,23 @@ pub(crate) fn identity_point_bytes() -> [u8; 32] {
     use traits::Identity;
     ristretto::RistrettoPoint::identity().compress().to_bytes()
 }
+
+/// Returns a 32-byte string that is never a valid compressed point for the active backend.
+///
+/// Tests should use this instead of flipping bytes of a valid encoding: whether a perturbed
+/// encoding still decodes depends on the backend (under Baby JubJub it often does).
+#[cfg(test)]
+pub(crate) fn invalid_point_bytes() -> [u8; 32] {
+    // Ristretto: a non-canonical ("negative") field element encoding.
+    #[cfg(not(feature = "baby_jubjub_backend"))]
+    let bytes = {
+        let mut bytes = [0u8; 32];
+        bytes[0] = 1;
+        bytes
+    };
+    // Baby JubJub: `y = 0` decodes to an order-4 point outside the prime-order subgroup.
+    #[cfg(feature = "baby_jubjub_backend")]
+    let bytes = [0u8; 32];
+    debug_assert!(ristretto::CompressedRistretto(bytes).decompress().is_none());
+    bytes
+}

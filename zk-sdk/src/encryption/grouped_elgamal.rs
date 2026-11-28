@@ -253,7 +253,10 @@ impl TryFrom<PodGroupedElGamalCiphertext3Handles> for GroupedElGamalCiphertext<3
 
 #[cfg(test)]
 mod tests {
-    use {super::*, crate::encryption::elgamal::ElGamalKeypair};
+    use {
+        super::*,
+        crate::{curve::invalid_point_bytes, encryption::elgamal::ElGamalKeypair},
+    };
 
     #[test]
     fn test_grouped_elgamal_encrypt_decrypt_correctness() {
@@ -394,18 +397,19 @@ mod tests {
         let long_bytes = vec![0; 65]; // Expected 64 for N=1
         assert!(GroupedElGamalCiphertext::<1>::from_bytes(&long_bytes).is_none());
 
-        // Case 3: Correct length, but invalid point data for the commitment
-        let mut malformed_commitment = vec![0; 64];
-        // This is the compressed form of an invalid point (order 4)
-        malformed_commitment[0] = 1;
-        assert!(GroupedElGamalCiphertext::<1>::from_bytes(&malformed_commitment).is_none());
-
-        // Case 4: Correct length, but invalid point data for a handle
         let keypair = ElGamalKeypair::new_rand();
         let ciphertext = GroupedElGamal::<1>::encrypt([keypair.pubkey()], amount);
-        let mut bytes = ciphertext.to_bytes();
-        // Invalidate the handle part
-        bytes[32] = 1;
+        let valid_bytes = ciphertext.to_bytes();
+        assert!(GroupedElGamalCiphertext::<1>::from_bytes(&valid_bytes).is_some());
+
+        // Case 3: Correct length, but invalid point data for the commitment
+        let mut bytes = valid_bytes.clone();
+        bytes[..32].copy_from_slice(&invalid_point_bytes());
+        assert!(GroupedElGamalCiphertext::<1>::from_bytes(&bytes).is_none());
+
+        // Case 4: Correct length, but invalid point data for a handle
+        let mut bytes = valid_bytes;
+        bytes[32..].copy_from_slice(&invalid_point_bytes());
         assert!(GroupedElGamalCiphertext::<1>::from_bytes(&bytes).is_none());
     }
 }

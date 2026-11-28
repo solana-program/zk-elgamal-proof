@@ -466,19 +466,8 @@ mod tests {
 
     #[test]
     fn test_pedersen_commitment_from_invalid_bytes() {
-        // These bytes have the correct length (32) but do not represent a valid
-        // point on the curve. This is the compressed form of the point of order 4,
-        // which is invalid in the Ristretto group.
-        #[cfg(not(feature = "baby_jubjub_backend"))]
-        let invalid_bytes = [
-            1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
-            0, 0, 0,
-        ];
-        // For Baby JubJub, all-zero bytes encode the order-4 point `(1, 0)`, which lies outside
-        // the prime-order subgroup.
-        #[cfg(feature = "baby_jubjub_backend")]
-        let invalid_bytes = [0u8; 32];
-
+        // Correct length (32), but not a valid point encoding for the active backend.
+        let invalid_bytes = crate::curve::invalid_point_bytes();
         assert_eq!(PedersenCommitment::from_bytes(&invalid_bytes), None);
     }
 }
