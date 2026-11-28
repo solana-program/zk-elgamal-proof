@@ -436,7 +436,7 @@ pub mod ristretto {
 
     impl Zeroize for CompressedRistretto {
         /// Wipes the underlying memory, then resets to the identity so a zeroized
-        /// value stays valid (matching `Default` and the dalek backend).
+        /// value stays valid (matching `Default` and the default Ristretto backend).
         fn zeroize(&mut self) {
             self.0.zeroize();
             *self = Self::identity();
@@ -517,7 +517,7 @@ pub mod ristretto {
 
     impl Zeroize for RistrettoPoint {
         /// Wipes the underlying memory, then resets to the identity so a zeroized
-        /// value stays valid (matching `Default` and the dalek backend).
+        /// value stays valid (matching `Default` and the default Ristretto backend).
         fn zeroize(&mut self) {
             self.0.zeroize();
             *self = Self::identity();

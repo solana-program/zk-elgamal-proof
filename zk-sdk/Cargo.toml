@@ -14,6 +14,8 @@ crate-type = ["rlib"]
 
 [features]
 # Experimental: replace the Ristretto/Curve25519 backend with Baby JubJub (arkworks).
+# Non-additive: it changes the backend for every crate in the build, so it also requires
+# RUSTFLAGS="--cfg zk_sdk_unstable_baby_jubjub" or compilation fails. Libraries should not enable it.
 baby_jubjub_backend = ["dep:ark-ec", "dep:ark-ed-on-bn254", "dep:ark-ff", "dep:ark-serialize"]
 
 [dependencies]

@@ -3,6 +3,14 @@ SOLANA_CLI_VERSION = v4.0.0-beta.7
 
 nightly = +${RUST_TOOLCHAIN_NIGHTLY}
 
+# zk-sdk's `baby_jubjub_backend` feature is non-additive and refuses to compile unless the
+# top-level build opts in with this cfg (see zk-sdk/src/curve/mod.rs). The cfg has no effect
+# unless that feature is enabled, so set it for every target, including the `--all-features`
+# and feature-powerset runs.
+UNSTABLE_CFG = --cfg zk_sdk_unstable_baby_jubjub
+export RUSTFLAGS := $(strip $(RUSTFLAGS) $(UNSTABLE_CFG))
+export RUSTDOCFLAGS := $(strip $(RUSTDOCFLAGS) $(UNSTABLE_CFG))
+
 make-path = $1
 
 rust-toolchain-nightly:
@@ -105,7 +113,7 @@ build-wasm-%:
 
 build-doc-%:
 	for features in $(FEATURE_SETS); do \
-		RUSTDOCFLAGS="--cfg docsrs -D warnings" cargo $(nightly) doc $$features --no-deps --manifest-path $(call make-path,$*)/Cargo.toml $(ARGS) || exit 1; \
+		RUSTDOCFLAGS="$$RUSTDOCFLAGS --cfg docsrs -D warnings" cargo $(nightly) doc $$features --no-deps --manifest-path $(call make-path,$*)/Cargo.toml $(ARGS) || exit 1; \
 	done
 
 test-doc-%:

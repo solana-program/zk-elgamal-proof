@@ -16,6 +16,7 @@ warnings = "deny"
 level = "warn"
 check-cfg = [
     'cfg(target_os, values("solana"))',
+    'cfg(zk_sdk_unstable_baby_jubjub)',
 ]
 
 [workspace.metadata.spellcheck]

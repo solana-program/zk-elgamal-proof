@@ -8,6 +8,21 @@
 //!
 //! The Baby JubJub backend is experimental: it is not constant time and its encodings, generators,
 //! and proofs are incompatible with the default backend.
+//!
+//! Because the backend *replaces* the default one rather than adding to it, and Cargo unifies
+//! features across the whole dependency graph, a single dependency enabling
+//! `baby_jubjub_backend` would silently switch every user of this crate in the same build. To
+//! prevent that, the feature also requires the top-level build to opt in explicitly with
+//! `RUSTFLAGS="--cfg zk_sdk_unstable_baby_jubjub"` (and the same in `RUSTDOCFLAGS` for
+//! `cargo doc`), which dependencies cannot set on a downstream crate's behalf.
+
+#[cfg(all(feature = "baby_jubjub_backend", not(zk_sdk_unstable_baby_jubjub)))]
+compile_error!(
+    "the `baby_jubjub_backend` feature of solana-zk-sdk replaces the default Ristretto backend for \
+     every crate in this build. If this is intended, build with \
+     RUSTFLAGS=\"--cfg zk_sdk_unstable_baby_jubjub\"; otherwise, find and remove the dependency \
+     that enables `baby_jubjub_backend`."
+);
 
 #[cfg(feature = "baby_jubjub_backend")]
 mod baby_jubjub;
