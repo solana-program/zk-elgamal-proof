@@ -24,16 +24,23 @@ audit:
 spellcheck:
 	cargo spellcheck --code 1 $(ARGS)
 
+# Some features (e.g. zk-sdk's `baby_jubjub_backend`) swap out the default
+# implementation rather than adding to it, so `--all-features` alone would leave
+# the default build unchecked. Lint, document and doctest both configurations.
+FEATURE_SETS = "" "--all-features"
+
 clippy-%:
-	cargo $(nightly) clippy --manifest-path $(call make-path,$*)/Cargo.toml \
-	  --all-targets \
-	  --all-features \
-		-- \
-		--deny=warnings \
-		--deny=clippy::default_trait_access \
-		--deny=clippy::arithmetic_side_effects \
-		--deny=clippy::manual_let_else \
-		--deny=clippy::used_underscore_binding $(ARGS)
+	for features in $(FEATURE_SETS); do \
+		cargo $(nightly) clippy --manifest-path $(call make-path,$*)/Cargo.toml \
+			--all-targets \
+			$$features \
+			-- \
+			--deny=warnings \
+			--deny=clippy::default_trait_access \
+			--deny=clippy::arithmetic_side_effects \
+			--deny=clippy::manual_let_else \
+			--deny=clippy::used_underscore_binding $(ARGS) || exit 1; \
+	done
 
 format-check-%:
 	cargo $(nightly) fmt --check --manifest-path $(call make-path,$*)/Cargo.toml $(ARGS)
@@ -97,10 +104,14 @@ build-wasm-%:
 	cargo build --target wasm32-unknown-unknown --manifest-path $(call make-path,$*)/Cargo.toml --all-features $(ARGS)
 
 build-doc-%:
-	RUSTDOCFLAGS="--cfg docsrs -D warnings" cargo $(nightly) doc --all-features --no-deps --manifest-path $(call make-path,$*)/Cargo.toml $(ARGS)
+	for features in $(FEATURE_SETS); do \
+		RUSTDOCFLAGS="--cfg docsrs -D warnings" cargo $(nightly) doc $$features --no-deps --manifest-path $(call make-path,$*)/Cargo.toml $(ARGS) || exit 1; \
+	done
 
 test-doc-%:
-	cargo $(nightly) test --doc --all-features --manifest-path $(call make-path,$*)/Cargo.toml $(ARGS)
+	for features in $(FEATURE_SETS); do \
+		cargo $(nightly) test --doc $$features --manifest-path $(call make-path,$*)/Cargo.toml $(ARGS) || exit 1; \
+	done
 
 format-check-js-zk-sdk-wasm-js:
 	@echo "No JS format check needed for zk-sdk-wasm-js"

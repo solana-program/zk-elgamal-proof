@@ -60,9 +60,10 @@ jobs:
       no-std-toolchain: ${{ needs.set_env.outputs.RUST_TOOLCHAIN_NIGHTLY }}
       no-std-alloc-packages: ${{ needs.set_env.outputs.NO_STD_ALLOC_PACKAGES }}
 
-  # The shared workflow lints and type-checks every feature combination, but only runs tests
-  # with default features. Run the zk-sdk test suite against the experimental Baby JubJub
-  # backend as well.
+  # The shared workflow type-checks every feature combination (`make powerset-*`), and the
+  # Makefile's clippy, doc and doctest targets run with both default features and
+  # `--all-features`, but tests only run with default features. Run the zk-sdk test suite
+  # against the experimental Baby JubJub backend as well.
   test_baby_jubjub:
     name: Test Rust (zk-sdk, baby_jubjub_backend)
     needs: set_env
