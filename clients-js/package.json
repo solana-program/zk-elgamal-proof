@@ -54,7 +54,7 @@
     "@solana/kit": "^8.6.0",
     "@solana/sysvars": "^8.6.0",
     "@solana/zk-sdk": "workspace:*",
-    "@types/node": "^26.6.6",
+    "@types/node": "^26.6.11",
     "ava": "^8.4.0",
     "oxfmt": "^0.80.0",
     "oxlint": "^1.95.0",
