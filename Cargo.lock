@@ -1244,6 +1244,24 @@ dependencies = [
  "rand 0.10.3",
  "rand_core 0.10.1",
  "rustc_version",
+ "sha2 0.11.1",
+ "subtle",
+ "zeroize",
+]
+
+[[package]]
+name = "solana-ed25519"
+version = "0.3.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "60c3b53755a74abeaa7f53be4a2c0711b066fef5432d04791bf4066e96c6998a"
+dependencies = [
+ "cfg-if",
+ "cpufeatures 0.3.1",
+ "curve25519-dalek-derive",
+ "digest 0.11.3",
+ "ed25519",
+ "hashbrown",
+ "rustc_version",
  "serde",
  "sha2 0.11.2",
  "subtle",
@@ -1279,7 +1297,7 @@ dependencies = [
  "five8_core",
  "rand 0.9.5",
  "solana-address",
- "solana-ed25519",
+ "solana-ed25519 0.2.4",
  "solana-seed-phrase",
  "solana-signature",
  "solana-signer",
@@ -1353,7 +1371,7 @@ checksum = "7ea8b3e375e6191ceafca9ca916c395d445caa9c42f13d83d8ee0419944896b0"
 dependencies = [
  "five8",
  "serde",
- "solana-ed25519",
+ "solana-ed25519 0.2.4",
  "solana-sanitize",
  "wincode",
 ]
@@ -1416,7 +1434,7 @@ dependencies = [
  "shake",
  "solana-address",
  "solana-derivation-path",
- "solana-ed25519",
+ "solana-ed25519 0.3.0",
  "solana-keypair",
  "solana-seed-derivable",
  "solana-seed-phrase",
