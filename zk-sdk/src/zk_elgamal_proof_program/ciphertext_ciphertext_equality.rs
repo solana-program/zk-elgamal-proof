@@ -1,5 +1,6 @@
 use {
     crate::{
+        curve::scalar::Scalar,
         encryption::{
             elgamal::{ElGamalCiphertext, ElGamalKeypair, ElGamalPubkey},
             pedersen::{PedersenOpening, G},
@@ -12,7 +13,6 @@ use {
         },
     },
     merlin::Transcript,
-    solana_ed25519::scalar::Scalar,
     solana_zk_elgamal_proof_interface::proof_data::{
         CiphertextCiphertextEqualityProofContext, CiphertextCiphertextEqualityProofData,
     },

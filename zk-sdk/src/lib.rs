@@ -19,6 +19,7 @@
 // `clippy::op_ref` is turned off to prevent clippy from warning that this is not idiomatic code.
 #![allow(clippy::arithmetic_side_effects, clippy::op_ref)]
 
+pub mod curve;
 pub mod encryption;
 pub mod errors;
 mod random;

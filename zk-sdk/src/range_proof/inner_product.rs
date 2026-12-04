@@ -8,8 +8,15 @@
 //! [`paper`]: https://eprint.iacr.org/2017/1066
 //! [`notes`]: https://doc-internal.dalek.rs/bulletproofs/notes/inner_product_proof/index.html
 
+#[cfg(test)]
+use {crate::curve::traits::VartimeMultiscalarMul, std::borrow::Borrow};
 use {
     crate::{
+        curve::{
+            ristretto::{CompressedRistretto, RistrettoPoint},
+            scalar::Scalar,
+            traits::MultiscalarMul,
+        },
         range_proof::{
             errors::{RangeProofGenerationError, RangeProofVerificationError},
             util,
@@ -18,15 +25,8 @@ use {
     },
     core::iter,
     merlin::Transcript,
-    solana_ed25519::{
-        ristretto::{CompressedRistretto, RistrettoPoint},
-        scalar::Scalar,
-        traits::MultiscalarMul,
-    },
     zeroize::Zeroize,
 };
-#[cfg(test)]
-use {solana_ed25519::traits::VartimeMultiscalarMul, std::borrow::Borrow};
 
 /// An inner-product proof.
 ///

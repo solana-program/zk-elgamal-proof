@@ -1,5 +1,10 @@
 use {
     crate::{
+        curve::{
+            ristretto::{CompressedRistretto, RistrettoPoint},
+            scalar::Scalar,
+            traits::{IsIdentity, MultiscalarMul, VartimeMultiscalarMul},
+        },
         encryption::pedersen::{Pedersen, PedersenCommitment, PedersenOpening, G, H},
         random::random_scalar,
         range_proof::{
@@ -12,11 +17,6 @@ use {
     },
     core::iter,
     merlin::Transcript,
-    solana_ed25519::{
-        ristretto::{CompressedRistretto, RistrettoPoint},
-        scalar::Scalar,
-        traits::{IsIdentity, MultiscalarMul, VartimeMultiscalarMul},
-    },
     solana_zk_sdk_pod::{
         range_proof::{
             PodRangeProofU128, PodRangeProofU256, PodRangeProofU64, INNER_PRODUCT_PROOF_U128_LEN,
@@ -592,6 +592,8 @@ fn copy_range_proof_modulo_inner_product_proof(proof: &RangeProof, buf: &mut [u8
 }
 
 #[cfg(test)]
+// Some imports are only used by the default backend's known-answer tests.
+#[cfg_attr(feature = "baby_jubjub_backend", allow(unused_imports))]
 mod tests {
     use {
         super::*,
@@ -798,6 +800,8 @@ mod tests {
             .is_ok());
     }
 
+    // Known-answer vector for the default Ristretto backend.
+    #[cfg(not(feature = "baby_jubjub_backend"))]
     #[test]
     fn test_range_proof_string() {
         let commitment_1_str = "qtkYT/O6bSJ9y7mtqxjZ7dOqloJwLGTcTaeG+5GlBWo=";
