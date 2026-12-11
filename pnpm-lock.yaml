@@ -83,10 +83,10 @@ importers:
     devDependencies:
       vite:
         specifier: ^8.4.2
-        version: 8.4.2(@types/node@26.6.11)(esbuild@0.28.2)(terser@5.51.4)(yaml@2.9.0)
+        version: 8.4.2(@types/node@26.6.12)(esbuild@0.28.2)(terser@5.51.4)(yaml@2.9.0)
       vite-plugin-wasm:
         specifier: ^3.6.0
-        version: 3.6.0(vite@8.4.2(@types/node@26.6.11)(esbuild@0.28.2)(terser@5.51.4)(yaml@2.9.0))
+        version: 3.6.0(vite@8.4.2(@types/node@26.6.12)(esbuild@0.28.2)(terser@5.51.4)(yaml@2.9.0))
 
   zk-sdk-wasm-js/examples/web-integration:
     dependencies:
@@ -112,10 +112,10 @@ importers:
         version: 5.113.0(webpack-cli@7.3.3)
       webpack-cli:
         specifier: ^7.3.3
-        version: 7.3.3(js-yaml@4.3.1)(webpack-dev-server@6.2.0)(webpack@5.113.0)
+        version: 7.3.3(js-yaml@4.3.1)(webpack-dev-server@6.2.1)(webpack@5.113.0)
       webpack-dev-server:
-        specifier: ^6.2.0
-        version: 6.2.0(webpack-cli@7.3.3)(webpack@5.113.0)
+        specifier: ^6.2.1
+        version: 6.2.1(webpack-cli@7.3.3)(webpack@5.113.0)
 
 packages:
 
@@ -1427,8 +1427,8 @@ packages:
   '@types/estree@1.0.9':
     resolution: {integrity: sha512-GhdPgy1el4/ImP05X05Uw4cw2/M93BCUmnEvWZNStlCzEKME4Fkk+YpoA5OiHNQmoS7Cafb8Xa3Pya8m1Qrzeg==}
 
-  '@types/express-serve-static-core@5.1.3':
-    resolution: {integrity: sha512-dPfW8NFiOF4wOHc7+N/QSxlY9cfSsenewGbAz8C8U/MULPd/YZ27LvJUIlzaXie7e6Ove9YunJGgC9tbHD2cKw==}
+  '@types/express-serve-static-core@5.1.4':
+    resolution: {integrity: sha512-T/lMumr9/Yx2lI/3BC+YlMB3MZe8wo61wqsANks61vsrvscX+knG8CFp1XLWEHOqGVyPEBCsMqu81u/sO2iJZA==}
 
   '@types/express@5.0.6':
     resolution: {integrity: sha512-sKYVuV7Sv9fbPIt/442koC7+IIwK5olP1KWeD88e/idgoJqDm3JV/YUiPwkoKK92ylff2MGxSz1CSjsXelx0YA==}
@@ -1447,6 +1447,9 @@ packages:
 
   '@types/node@26.6.11':
     resolution: {integrity: sha512-uUyQ2XLEz+EXh34lmS3GhKrkqn/8FU7KUiKRpk347At2bmnMVWss45yz8b4FG/tUtmV1tV/+TVkITItPROyeeQ==}
+
+  '@types/node@26.6.12':
+    resolution: {integrity: sha512-h66s0eBOU3ft10iH445vz5xkINr7pxStqYUwrKDsTPlSFX8cpr95NvPL7//EXRZSWHAS5lhQMp+sRWO5a3teXg==}
 
   '@types/qs@6.15.1':
     resolution: {integrity: sha512-GZHUBZR9hckSUhrxmp1nG6NwdpM9fCunJwyThLW1X3AyHgd9IlHb6VANpQQqDr2o/qQp6McZ3y/IA2rVzKzSbw==}
@@ -3425,8 +3428,8 @@ packages:
       webpack-dev-server:
         optional: true
 
-  webpack-dev-middleware@8.7.4:
-    resolution: {integrity: sha512-oQqbU/oUkUM9HWG0062z2vb/DoHFq0U6WzOy0QzFmbx3Qc1hR3m/M8GT+T/ucu39+CuVRbEqYuGVNAQZU6Gm0A==}
+  webpack-dev-middleware@8.8.0:
+    resolution: {integrity: sha512-XKRDpdl7s3ACIfsgSBTA43lcJrVgDGQdrfDtbJ2INz9lcm5AU3jiwoskIDedk0kDoSpzv+X35uvKxVNfpxIQMA==}
     engines: {node: '>= 20.9.0'}
     peerDependencies:
       webpack: ^5.101.0
@@ -3434,8 +3437,8 @@ packages:
       webpack:
         optional: true
 
-  webpack-dev-server@6.2.0:
-    resolution: {integrity: sha512-LJ1SFroh10Myxl3cw47Hh7bE8jRO2xS84cpaaeMfvbG3BtyEo6OGtJgeOxvVcNbYNyekTzAusjSM7lHGk/jQKw==}
+  webpack-dev-server@6.2.1:
+    resolution: {integrity: sha512-T1XD1PprDHlhu0E8LbXqtcOYUEB/hAyd5KkasDu+JAYyDVNF2VWDfSAKLJqThXycs1prID+jYPqk5ha+DtBtOw==}
     engines: {node: '>= 22.15.0'}
     hasBin: true
     peerDependencies:
@@ -4701,20 +4704,20 @@ snapshots:
   '@types/body-parser@2.2.0':
     dependencies:
       '@types/connect': 3.4.38
-      '@types/node': 26.6.11
+      '@types/node': 26.6.12
 
   '@types/bonjour@3.5.13':
     dependencies:
-      '@types/node': 26.6.11
+      '@types/node': 26.6.12
 
   '@types/connect-history-api-fallback@1.5.4':
     dependencies:
-      '@types/express-serve-static-core': 5.1.3
-      '@types/node': 26.6.11
+      '@types/express-serve-static-core': 5.1.4
+      '@types/node': 26.6.12
 
   '@types/connect@3.4.38':
     dependencies:
-      '@types/node': 26.6.11
+      '@types/node': 26.6.12
 
   '@types/estree@1.0.10': {}
 
@@ -4722,9 +4725,9 @@ snapshots:
 
   '@types/estree@1.0.9': {}
 
-  '@types/express-serve-static-core@5.1.3':
+  '@types/express-serve-static-core@5.1.4':
     dependencies:
-      '@types/node': 26.6.11
+      '@types/node': 26.6.12
       '@types/qs': 6.15.1
       '@types/range-parser': 1.2.7
       '@types/send': 1.2.1
@@ -4732,7 +4735,7 @@ snapshots:
   '@types/express@5.0.6':
     dependencies:
       '@types/body-parser': 2.2.0
-      '@types/express-serve-static-core': 5.1.3
+      '@types/express-serve-static-core': 5.1.4
       '@types/serve-static': 2.2.0
 
   '@types/hast@3.0.5':
@@ -4749,13 +4752,17 @@ snapshots:
     dependencies:
       undici-types: 8.9.0
 
+  '@types/node@26.6.12':
+    dependencies:
+      undici-types: 8.9.0
+
   '@types/qs@6.15.1': {}
 
   '@types/range-parser@1.2.7': {}
 
   '@types/send@1.2.1':
     dependencies:
-      '@types/node': 26.6.11
+      '@types/node': 26.6.12
 
   '@types/serve-index@1.9.4':
     dependencies:
@@ -4764,13 +4771,13 @@ snapshots:
   '@types/serve-static@2.2.0':
     dependencies:
       '@types/http-errors': 2.0.5
-      '@types/node': 26.6.11
+      '@types/node': 26.6.12
 
   '@types/unist@3.0.3': {}
 
   '@types/ws@8.18.2':
     dependencies:
-      '@types/node': 26.6.11
+      '@types/node': 26.6.12
 
   '@vercel/nft@1.11.18(rollup@4.64.10)':
     dependencies:
@@ -5721,7 +5728,7 @@ snapshots:
 
   jest-worker@27.5.1:
     dependencies:
-      '@types/node': 26.6.11
+      '@types/node': 26.6.12
       merge-stream: 2.0.0
       supports-color: 8.1.1
 
@@ -6650,11 +6657,11 @@ snapshots:
 
   vary@1.1.2: {}
 
-  vite-plugin-wasm@3.6.0(vite@8.4.2(@types/node@26.6.11)(esbuild@0.28.2)(terser@5.51.4)(yaml@2.9.0)):
+  vite-plugin-wasm@3.6.0(vite@8.4.2(@types/node@26.6.12)(esbuild@0.28.2)(terser@5.51.4)(yaml@2.9.0)):
     dependencies:
-      vite: 8.4.2(@types/node@26.6.11)(esbuild@0.28.2)(terser@5.51.4)(yaml@2.9.0)
+      vite: 8.4.2(@types/node@26.6.12)(esbuild@0.28.2)(terser@5.51.4)(yaml@2.9.0)
 
-  vite@8.4.2(@types/node@26.6.11)(esbuild@0.28.2)(terser@5.51.4)(yaml@2.9.0):
+  vite@8.4.2(@types/node@26.6.12)(esbuild@0.28.2)(terser@5.51.4)(yaml@2.9.0):
     dependencies:
       lightningcss: 1.33.0
       picomatch: 4.0.7
@@ -6662,7 +6669,7 @@ snapshots:
       rolldown: 1.4.0
       tinyglobby: 0.2.17
     optionalDependencies:
-      '@types/node': 26.6.11
+      '@types/node': 26.6.12
       esbuild: 0.28.2
       fsevents: 2.3.3
       napi-windows-process-start-time: 0.1.0
@@ -6675,7 +6682,7 @@ snapshots:
 
   webidl-conversions@3.0.1: {}
 
-  webpack-cli@7.3.3(js-yaml@4.3.1)(webpack-dev-server@6.2.0)(webpack@5.113.0):
+  webpack-cli@7.3.3(js-yaml@4.3.1)(webpack-dev-server@6.2.1)(webpack@5.113.0):
     dependencies:
       '@discoveryjs/json-ext': 1.1.0
       commander: 14.0.3
@@ -6686,9 +6693,9 @@ snapshots:
       webpack-merge: 6.0.1
     optionalDependencies:
       js-yaml: 4.3.1
-      webpack-dev-server: 6.2.0(webpack-cli@7.3.3)(webpack@5.113.0)
+      webpack-dev-server: 6.2.1(webpack-cli@7.3.3)(webpack@5.113.0)
 
-  webpack-dev-middleware@8.7.4(webpack@5.113.0(webpack-cli@7.3.3)):
+  webpack-dev-middleware@8.8.0(webpack@5.113.0(webpack-cli@7.3.3)):
     dependencies:
       memfs: 4.80.1
       mime-db: 1.54.0
@@ -6700,12 +6707,12 @@ snapshots:
       - bufferutil
       - utf-8-validate
 
-  webpack-dev-server@6.2.0(webpack-cli@7.3.3)(webpack@5.113.0):
+  webpack-dev-server@6.2.1(webpack-cli@7.3.3)(webpack@5.113.0):
     dependencies:
       '@types/bonjour': 3.5.13
       '@types/connect-history-api-fallback': 1.5.4
       '@types/express': 5.0.6
-      '@types/express-serve-static-core': 5.1.3
+      '@types/express-serve-static-core': 5.1.4
       '@types/serve-index': 1.9.4
       '@types/serve-static': 2.2.0
       '@types/ws': 8.18.2
@@ -6720,15 +6727,16 @@ snapshots:
       launch-editor: 2.14.2
       open: 11.0.4
       p-retry: 9.0.0
+      parseurl: 1.3.3
       schema-utils: 4.8.7(webpack@5.113.0(webpack-cli@7.3.3))
       selfsigned: 5.5.0
       serve-index: 1.9.2
       tinyglobby: 0.2.17
-      webpack-dev-middleware: 8.7.4(webpack@5.113.0(webpack-cli@7.3.3))
+      webpack-dev-middleware: 8.8.0(webpack@5.113.0(webpack-cli@7.3.3))
       ws: 8.23.2
     optionalDependencies:
       webpack: 5.113.0(webpack-cli@7.3.3)
-      webpack-cli: 7.3.3(js-yaml@4.3.1)(webpack-dev-server@6.2.0)(webpack@5.113.0)
+      webpack-cli: 7.3.3(js-yaml@4.3.1)(webpack-dev-server@6.2.1)(webpack@5.113.0)
     transitivePeerDependencies:
       - bufferutil
       - supports-color
@@ -6761,7 +6769,7 @@ snapshots:
       watchpack: 2.6.4
       webpack-sources: 3.7.1
     optionalDependencies:
-      webpack-cli: 7.3.3(js-yaml@4.3.1)(webpack-dev-server@6.2.0)(webpack@5.113.0)
+      webpack-cli: 7.3.3(js-yaml@4.3.1)(webpack-dev-server@6.2.1)(webpack@5.113.0)
     transitivePeerDependencies:
       - '@minify-html/node'
       - '@napi-rs/image'
