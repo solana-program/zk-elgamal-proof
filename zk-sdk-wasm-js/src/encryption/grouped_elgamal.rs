@@ -73,7 +73,7 @@ impl GroupedElGamalCiphertext2Handles {
     }
 
     /// Decrypts the ciphertext using a secret key and a handle index.
-    /// Returns the decrypted amount as a `u64`, or `undefined` if decryption fails.
+    /// Returns the decrypted amount as a `u64`, or throws if decryption fails.
     #[wasm_bindgen(js_name = "decrypt")]
     pub fn decrypt(&self, secret_key: &ElGamalSecretKey, index: f64) -> Result<u64, JsValue> {
         let index = handle_index::<2>(index)?;
@@ -178,7 +178,7 @@ impl GroupedElGamalCiphertext3Handles {
     }
 
     /// Decrypts the ciphertext using a secret key and a handle index.
-    /// Returns the decrypted amount as a `u64`, or `undefined` if decryption fails.
+    /// Returns the decrypted amount as a `u64`, or throws if decryption fails.
     #[wasm_bindgen(js_name = "decrypt")]
     pub fn decrypt(&self, secret_key: &ElGamalSecretKey, index: f64) -> Result<u64, JsValue> {
         let index = handle_index::<3>(index)?;
