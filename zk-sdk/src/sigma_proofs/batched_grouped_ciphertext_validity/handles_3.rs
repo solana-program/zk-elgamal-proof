@@ -23,6 +23,7 @@
 
 use {
     crate::{
+        curve::{scalar::Scalar, traits::IsIdentity},
         encryption::{
             elgamal::ElGamalPubkey, grouped_elgamal::GroupedElGamalCiphertext,
             pedersen::PedersenOpening,
@@ -34,7 +35,6 @@ use {
         transcript::TranscriptProtocol,
     },
     merlin::Transcript,
-    solana_ed25519::{scalar::Scalar, traits::IsIdentity},
     solana_zk_sdk_pod::{sigma_proofs::PodBatchedGroupedCiphertext3HandlesValidityProof, UNIT_LEN},
     zeroize::Zeroize,
 };
@@ -218,6 +218,8 @@ impl TryFrom<PodBatchedGroupedCiphertext3HandlesValidityProof>
 }
 
 #[cfg(test)]
+// Some imports are only used by the default backend's known-answer tests.
+#[cfg_attr(feature = "baby_jubjub_backend", allow(unused_imports))]
 mod test {
     use {
         super::*,
@@ -299,6 +301,8 @@ mod test {
         )
     }
 
+    // Known-answer vector for the default Ristretto backend.
+    #[cfg(not(feature = "baby_jubjub_backend"))]
     #[test]
     fn test_batched_grouped_ciphertext_3_handles_validity_proof_string() {
         let first_pubkey_str = "mv/4oSby3PfTEG9gG4SDDlkN3b0YTpuyjdX9+40FKQY=";

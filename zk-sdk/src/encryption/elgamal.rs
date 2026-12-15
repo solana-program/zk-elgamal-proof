@@ -15,9 +15,13 @@
 //! discrete log to recover the originally encrypted value.
 
 #[cfg(test)]
-use solana_ed25519::traits::Identity;
+use crate::curve::traits::Identity;
 use {
     crate::{
+        curve::{
+            ristretto::{CompressedRistretto, RistrettoPoint},
+            scalar::Scalar,
+        },
         encryption::{
             derivation::{ELGAMAL_HKDF_INFO, HKDF_SALT},
             discrete_log::DiscreteLog,
@@ -33,10 +37,6 @@ use {
     sha2::Sha512,
     sha3::{Digest, Sha3_512},
     solana_derivation_path::DerivationPath,
-    solana_ed25519::{
-        ristretto::{CompressedRistretto, RistrettoPoint},
-        scalar::Scalar,
-    },
     solana_seed_derivable::SeedDerivable,
     solana_seed_phrase::generate_seed_from_seed_phrase_and_passphrase,
     solana_signature::Signature,
@@ -1328,6 +1328,8 @@ mod tests {
         ElGamalKeypair::read_json_file(&outfile).unwrap();
     }
 
+    // Known-answer vector for the default Ristretto backend.
+    #[cfg(not(feature = "baby_jubjub_backend"))]
     #[test]
     fn test_elgamal_legacy_known_vector_from_signature() {
         // Pinned canonical bytes for the SHA3-512 legacy derivation.

@@ -59,3 +59,25 @@ jobs:
       solana-cli-version: ${{ needs.set_env.outputs.SOLANA_CLI_VERSION }}
       no-std-toolchain: ${{ needs.set_env.outputs.RUST_TOOLCHAIN_NIGHTLY }}
       no-std-alloc-packages: ${{ needs.set_env.outputs.NO_STD_ALLOC_PACKAGES }}
+
+  # The shared workflow type-checks every feature combination (`make powerset-*`), and the
+  # Makefile's clippy, doc and doctest targets run with both default features and
+  # `--all-features`, but tests only run with default features. Run the zk-sdk test suite
+  # against the experimental Baby JubJub backend as well.
+  test_baby_jubjub:
+    name: Test Rust (zk-sdk, baby_jubjub_backend)
+    needs: set_env
+    runs-on: ubuntu-latest
+    steps:
+      - name: Git Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Environment
+        uses: solana-program/actions/setup-ubuntu@main
+        with:
+          default-toolchain: true
+          nightly-toolchain: ${{ needs.set_env.outputs.RUST_TOOLCHAIN_NIGHTLY }}
+          cargo-cache-key: cargo-test-zk-sdk-baby-jubjub
+
+      - name: Test
+        run: make test-zk-sdk ARGS="--features baby_jubjub_backend"

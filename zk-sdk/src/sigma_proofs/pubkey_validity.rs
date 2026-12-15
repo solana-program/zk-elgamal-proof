@@ -5,6 +5,11 @@
 
 use {
     crate::{
+        curve::{
+            ristretto::{CompressedRistretto, RistrettoPoint},
+            scalar::Scalar,
+            traits::{IsIdentity, VartimeMultiscalarMul},
+        },
         encryption::{
             elgamal::{ElGamalKeypair, ElGamalPubkey},
             pedersen::H,
@@ -18,11 +23,6 @@ use {
         transcript::TranscriptProtocol,
     },
     merlin::Transcript,
-    solana_ed25519::{
-        ristretto::{CompressedRistretto, RistrettoPoint},
-        scalar::Scalar,
-        traits::{IsIdentity, VartimeMultiscalarMul},
-    },
     solana_zk_sdk_pod::{sigma_proofs::PodPubkeyValidityProof, UNIT_LEN},
     zeroize::Zeroize,
 };
@@ -161,11 +161,12 @@ impl TryFrom<PodPubkeyValidityProof> for PubkeyValidityProof {
 }
 
 #[cfg(test)]
+// Some imports are only used by the default backend's known-answer tests.
+#[cfg_attr(feature = "baby_jubjub_backend", allow(unused_imports))]
 mod test {
     use {
         super::*,
-        bytemuck::Zeroable,
-        solana_ed25519::traits::Identity,
+        crate::curve::{identity_point_bytes, traits::Identity},
         solana_keypair::Keypair,
         solana_zk_sdk_pod::{
             encryption::elgamal::PodElGamalPubkey, sigma_proofs::PodPubkeyValidityProof,
@@ -204,6 +205,8 @@ mod test {
         )
     }
 
+    // Known-answer vector for the default Ristretto backend.
+    #[cfg(not(feature = "baby_jubjub_backend"))]
     #[test]
     fn test_pubkey_proof_str() {
         let pubkey_str = "lhKgvZ+xRsKTR7wfKNlpltvPZk0Pc5MfpyVlqRmDcAk=";
@@ -222,7 +225,8 @@ mod test {
     #[test]
     fn test_pubkey_proof_verify_identity() {
         // An identity ElGamal pubkey
-        let identity_pubkey: ElGamalPubkey = PodElGamalPubkey::zeroed().try_into().unwrap();
+        let identity_pubkey: ElGamalPubkey =
+            ElGamalPubkey::try_from(identity_point_bytes().as_slice()).unwrap();
 
         // A dummy proof
         let proof = PubkeyValidityProof {

@@ -48,6 +48,7 @@
 
 use {
     crate::{
+        curve::scalar::Scalar,
         encryption::{
             auth_encryption::AeKey,
             elgamal::{ElGamalKeypair, ElGamalSecretKey},
@@ -56,7 +57,6 @@ use {
     },
     hkdf::Hkdf,
     sha2::Sha512,
-    solana_ed25519::scalar::Scalar,
     solana_signature::Signature,
     solana_signer::Signer,
     solana_zk_sdk_pod::encryption::AE_KEY_LEN,
@@ -282,6 +282,8 @@ mod tests {
         );
     }
 
+    // Known-answer vector for the default Ristretto backend.
+    #[cfg(not(feature = "baby_jubjub_backend"))]
     #[test]
     fn test_derive_confidential_keys_standard_vector() {
         // Canonical cross-SDK vector for the standard (wallet-level, no seed)
@@ -378,6 +380,8 @@ mod tests {
         assert_eq!(message.len(), HKDF_SALT.len() + PDA_WALLET_PUBLIC_SEED_LEN);
     }
 
+    // Known-answer vector for the default Ristretto backend.
+    #[cfg(not(feature = "baby_jubjub_backend"))]
     #[test]
     fn test_derive_confidential_keys_from_ikm_known_vector() {
         // Canonical test vector for the unified HKDF-SHA512 spine.

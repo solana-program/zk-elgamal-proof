@@ -94,7 +94,10 @@ impl VerifyZkProof for PercentageWithCapProofData {
 
 #[cfg(test)]
 mod test {
-    use {super::*, crate::encryption::pedersen::Pedersen, solana_ed25519::scalar::Scalar};
+    use {
+        super::*,
+        crate::{curve::scalar::Scalar, encryption::pedersen::Pedersen},
+    };
 
     #[test]
     fn test_percentage_with_cap_instruction_correctness() {

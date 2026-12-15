@@ -38,6 +38,11 @@
 
 use {
     crate::{
+        curve::{
+            ristretto::{CompressedRistretto, RistrettoPoint},
+            scalar::Scalar,
+            traits::{IsIdentity, MultiscalarMul, VartimeMultiscalarMul},
+        },
         encryption::pedersen::{PedersenCommitment, PedersenOpening, G, H},
         random::random_scalar,
         sigma_proofs::{
@@ -48,11 +53,6 @@ use {
         transcript::TranscriptProtocol,
     },
     merlin::Transcript,
-    solana_ed25519::{
-        ristretto::{CompressedRistretto, RistrettoPoint},
-        scalar::Scalar,
-        traits::{IsIdentity, MultiscalarMul, VartimeMultiscalarMul},
-    },
     solana_zk_sdk_pod::{sigma_proofs::PodPercentageWithCapProof, UNIT_LEN},
     subtle::{Choice, ConditionallySelectable, ConstantTimeGreater},
     zeroize::Zeroize,
@@ -674,6 +674,8 @@ impl TryFrom<PodPercentageWithCapProof> for PercentageWithCapProof {
 }
 
 #[cfg(test)]
+// Some imports are only used by the default backend's known-answer tests.
+#[cfg_attr(feature = "baby_jubjub_backend", allow(unused_imports))]
 mod test {
     use {
         super::*,
@@ -932,6 +934,8 @@ mod test {
             .unwrap();
     }
 
+    // Known-answer vector for the default Ristretto backend.
+    #[cfg(not(feature = "baby_jubjub_backend"))]
     #[test]
     fn test_percentage_with_cap_proof_string() {
         let max_value: u64 = 3;

@@ -1,5 +1,6 @@
 use {
     crate::{
+        curve::traits::IsIdentity,
         encryption::elgamal::{ElGamalCiphertext, ElGamalKeypair},
         sigma_proofs::zero_ciphertext::ZeroCiphertextProof,
         transcript::TranscriptProtocol,
@@ -9,7 +10,6 @@ use {
         },
     },
     merlin::Transcript,
-    solana_ed25519::traits::IsIdentity,
     solana_zk_elgamal_proof_interface::proof_data::{
         ZeroCiphertextProofContext, ZeroCiphertextProofData,
     },

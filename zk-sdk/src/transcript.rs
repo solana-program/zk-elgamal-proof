@@ -1,7 +1,10 @@
 use {
-    crate::{errors::TranscriptError, TRANSCRIPT_DOMAIN},
+    crate::{
+        curve::{ristretto::CompressedRistretto, scalar::Scalar, traits::IsIdentity},
+        errors::TranscriptError,
+        TRANSCRIPT_DOMAIN,
+    },
     merlin::Transcript,
-    solana_ed25519::{ristretto::CompressedRistretto, scalar::Scalar, traits::IsIdentity},
 };
 
 pub trait TranscriptProtocol {

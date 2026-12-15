@@ -102,3 +102,9 @@ hashable
 SHAKE256
 ed25519
 BIP39
+backend
+backends
+JubJub
+arkworks
+cofactor
+projective

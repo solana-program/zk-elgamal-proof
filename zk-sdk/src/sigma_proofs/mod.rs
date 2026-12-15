@@ -15,8 +15,10 @@ pub mod pubkey_validity;
 pub mod zero_ciphertext;
 
 use {
-    crate::sigma_proofs::errors::SigmaProofVerificationError,
-    solana_ed25519::{ristretto::CompressedRistretto, scalar::Scalar},
+    crate::{
+        curve::{ristretto::CompressedRistretto, scalar::Scalar},
+        sigma_proofs::errors::SigmaProofVerificationError,
+    },
     solana_zk_sdk_pod::{RISTRETTO_POINT_LEN, SCALAR_LEN},
 };
 

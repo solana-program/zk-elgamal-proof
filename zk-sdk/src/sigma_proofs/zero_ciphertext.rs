@@ -5,6 +5,11 @@
 
 use {
     crate::{
+        curve::{
+            ristretto::{CompressedRistretto, RistrettoPoint},
+            scalar::Scalar,
+            traits::{IsIdentity, MultiscalarMul},
+        },
         encryption::{
             elgamal::{ElGamalCiphertext, ElGamalKeypair, ElGamalPubkey},
             pedersen::H,
@@ -18,11 +23,6 @@ use {
         transcript::TranscriptProtocol,
     },
     merlin::Transcript,
-    solana_ed25519::{
-        ristretto::{CompressedRistretto, RistrettoPoint},
-        scalar::Scalar,
-        traits::{IsIdentity, MultiscalarMul},
-    },
     solana_zk_sdk_pod::{sigma_proofs::PodZeroCiphertextProof, UNIT_LEN},
     zeroize::Zeroize,
 };
@@ -206,12 +206,17 @@ impl TryFrom<PodZeroCiphertextProof> for ZeroCiphertextProof {
 }
 
 #[cfg(test)]
+// Some imports are only used by the default backend's known-answer tests.
+#[cfg_attr(feature = "baby_jubjub_backend", allow(unused_imports))]
 mod test {
     use {
         super::*,
-        crate::encryption::{
-            elgamal::ElGamalKeypair,
-            pedersen::{PedersenCommitment, PedersenOpening},
+        crate::{
+            curve::identity_point_bytes,
+            encryption::{
+                elgamal::ElGamalKeypair,
+                pedersen::{PedersenCommitment, PedersenOpening},
+            },
         },
         solana_zk_sdk_pod::{
             encryption::elgamal::{PodElGamalCiphertext, PodElGamalPubkey},
@@ -263,7 +268,10 @@ mod test {
         let mut verifier_transcript = Transcript::new_zk_elgamal_transcript(b"test");
 
         // All zero ciphertext
-        let ciphertext = ElGamalCiphertext::from_bytes(&[0u8; 64]).unwrap();
+        let ciphertext = ElGamalCiphertext::from_bytes(
+            &[identity_point_bytes(), identity_point_bytes()].concat(),
+        )
+        .unwrap();
         let proof = ZeroCiphertextProof::new(&keypair, &ciphertext, &mut prover_transcript);
 
         let result = proof.verify(keypair.pubkey(), &ciphertext, &mut verifier_transcript);
@@ -276,7 +284,7 @@ mod test {
         let mut prover_transcript = Transcript::new_zk_elgamal_transcript(b"test");
         let mut verifier_transcript = Transcript::new_zk_elgamal_transcript(b"test");
 
-        let zeroed_commitment = PedersenCommitment::from_bytes(&[0u8; 32]).unwrap();
+        let zeroed_commitment = PedersenCommitment::from_bytes(&identity_point_bytes()).unwrap();
         let handle = keypair
             .pubkey()
             .decrypt_handle(&PedersenOpening::new_rand());
@@ -296,7 +304,7 @@ mod test {
         let mut prover_transcript = Transcript::new_zk_elgamal_transcript(b"test");
         let mut verifier_transcript = Transcript::new_zk_elgamal_transcript(b"test");
 
-        let public = ElGamalPubkey::try_from([0u8; 32].as_slice()).unwrap();
+        let public = ElGamalPubkey::try_from(identity_point_bytes().as_slice()).unwrap();
         let ciphertext = public.encrypt(0_u64);
         let proof = ZeroCiphertextProof::new(&keypair, &ciphertext, &mut prover_transcript);
 
@@ -307,6 +315,8 @@ mod test {
         );
     }
 
+    // Known-answer vector for the default Ristretto backend.
+    #[cfg(not(feature = "baby_jubjub_backend"))]
     #[test]
     fn test_zero_ciphertext_proof_string() {
         let pubkey_str = "iKeujRa2kL82Az2fl7MXHYVMc0XJFoGZckD7LvPtSU8=";
