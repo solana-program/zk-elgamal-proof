@@ -31,7 +31,7 @@ bytemuck_derive = "1.10.2"
 criterion = { version = "0.8.2", default-features = false, features = ["cargo_bench_support"] }
 getrandom = "0.2"
 hkdf = "0.13.0"
-itertools = "0.15.0"
+itertools = "0.16.0"
 js-sys = "0.3.77"
 merlin = { version = "3", default-features = false }
 num-derive = "0.5"
