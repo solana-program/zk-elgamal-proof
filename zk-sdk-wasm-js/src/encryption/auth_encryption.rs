@@ -83,7 +83,7 @@ impl AeKey {
         self.inner.encrypt(amount).into()
     }
 
-    /// Decrypts a ciphertext. Returns the amount if successful, otherwise `undefined`.
+    /// Decrypts a ciphertext. Returns the amount if successful, otherwise throws.
     #[wasm_bindgen]
     pub fn decrypt(&self, ciphertext: &AeCiphertext) -> Result<u64, JsValue> {
         self.inner.decrypt(&ciphertext.inner).ok_or_else(|| {
