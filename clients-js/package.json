@@ -61,7 +61,7 @@
     "rimraf": "^6.1.5",
     "tsup": "^9.0.0",
     "typedoc": "^0.28.20",
-    "typescript": "^6.0.3"
+    "typescript": "^7.1.2"
   },
   "ava": {
     "nodeArguments": [
