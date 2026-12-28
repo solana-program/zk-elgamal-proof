@@ -10,7 +10,7 @@
   },
   "devDependencies": {
     "webpack": "^5.114.2",
-    "webpack-cli": "^7.3.3",
+    "webpack-cli": "^8.0.0",
     "webpack-dev-server": "^6.4.1",
     "html-webpack-plugin": "^5.6.8"
   }
