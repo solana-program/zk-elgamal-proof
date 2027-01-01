@@ -9,12 +9,11 @@
 //! This avoids the need for a trusted setup ceremony.
 
 use {
-    crate::range_proof::errors::RangeProofGeneratorError,
+    crate::{curve::ristretto::RistrettoPoint, range_proof::errors::RangeProofGeneratorError},
     shake::{
         digest::{ExtendableOutput, Update, XofReader},
         Shake256, Shake256Reader,
     },
-    solana_ed25519::ristretto::RistrettoPoint,
     std::sync::LazyLock,
 };
 

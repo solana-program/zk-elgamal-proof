@@ -5,6 +5,11 @@
 
 use {
     crate::{
+        curve::{
+            ristretto::{CompressedRistretto, RistrettoPoint},
+            scalar::Scalar,
+            traits::{IsIdentity, MultiscalarMul, VartimeMultiscalarMul},
+        },
         encryption::{
             elgamal::{ElGamalCiphertext, ElGamalKeypair, ElGamalPubkey},
             pedersen::{PedersenOpening, G, H},
@@ -18,11 +23,6 @@ use {
         transcript::TranscriptProtocol,
     },
     merlin::Transcript,
-    solana_ed25519::{
-        ristretto::{CompressedRistretto, RistrettoPoint},
-        scalar::Scalar,
-        traits::{IsIdentity, MultiscalarMul, VartimeMultiscalarMul},
-    },
     solana_zk_sdk_pod::{sigma_proofs::PodCiphertextCiphertextEqualityProof, UNIT_LEN},
     zeroize::Zeroize,
 };
@@ -326,6 +326,8 @@ impl TryFrom<PodCiphertextCiphertextEqualityProof> for CiphertextCiphertextEqual
 }
 
 #[cfg(test)]
+// Some imports are only used by the default backend's known-answer tests.
+#[cfg_attr(feature = "baby_jubjub_backend", allow(unused_imports))]
 mod test {
     use {
         super::*,
@@ -413,6 +415,8 @@ mod test {
         )
     }
 
+    // Known-answer vector for the default Ristretto backend.
+    #[cfg(not(feature = "baby_jubjub_backend"))]
     #[test]
     fn test_ciphertext_ciphertext_equality_proof_string() {
         let first_pubkey_str = "GIKnIiKI6A6BbzxToDRqzotS8CyzKZbQzvYMkk1WQjs=";

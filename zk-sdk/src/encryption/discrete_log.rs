@@ -15,14 +15,14 @@
 //!
 
 use {
-    itertools::Itertools,
-    serde::{Deserialize, Serialize},
-    solana_ed25519::{
+    crate::curve::{
         constants::RISTRETTO_BASEPOINT_POINT as G,
         ristretto::RistrettoPoint,
         scalar::Scalar,
         traits::{Identity, IsIdentity},
     },
+    itertools::Itertools,
+    serde::{Deserialize, Serialize},
     solana_zk_sdk_pod::RISTRETTO_POINT_LEN,
     std::{collections::HashMap, num::NonZeroUsize, panic, thread},
     thiserror::Error,
@@ -82,10 +82,12 @@ fn decode_u32_precomputation() -> DecodePrecomputation {
     DecodePrecomputation(hashmap)
 }
 
+#[cfg(not(feature = "baby_jubjub_backend"))]
 static DECODE_PRECOMPUTATION_FOR_G_BYTES: &[u8] =
     include_bytes!("decode_u32_precomputation_for_G.bincode");
 
 /// Pre-computed `HashMap` needed for decryption. The `HashMap` is independent of (works for) any key.
+#[cfg(not(feature = "baby_jubjub_backend"))]
 pub static DECODE_PRECOMPUTATION_FOR_G: std::sync::LazyLock<DecodePrecomputation> =
     std::sync::LazyLock::new(|| {
         DecodePrecomputation(
@@ -93,6 +95,14 @@ pub static DECODE_PRECOMPUTATION_FOR_G: std::sync::LazyLock<DecodePrecomputation
                 .expect("embedded discrete log precomputation is malformed"),
         )
     });
+
+/// Pre-computed `HashMap` needed for decryption. The `HashMap` is independent of (works for) any key.
+///
+/// The embedded table only covers the default backend, so the experimental Baby JubJub backend
+/// builds the table on first use.
+#[cfg(feature = "baby_jubjub_backend")]
+pub static DECODE_PRECOMPUTATION_FOR_G: std::sync::LazyLock<DecodePrecomputation> =
+    std::sync::LazyLock::new(decode_u32_precomputation);
 
 /// Solves the discrete log instance using a 16/16 bit offline/online split
 impl DiscreteLog {
@@ -258,6 +268,7 @@ impl Iterator for RistrettoIterator {
 mod tests {
     use {super::*, std::time::Instant};
 
+    #[cfg(not(feature = "baby_jubjub_backend"))]
     #[test]
     #[allow(non_snake_case)]
     fn test_serialize_decode_u32_precomputation_for_G() {
@@ -275,6 +286,7 @@ mod tests {
         }
     }
 
+    #[cfg(not(feature = "baby_jubjub_backend"))]
     #[test]
     fn test_wincode_decodes_embedded_precomputation() {
         let decoded: HashMap<[u8; RISTRETTO_POINT_LEN], u16> =
@@ -287,6 +299,7 @@ mod tests {
         assert_eq!(decoded, bincode_decoded.0);
     }
 
+    #[cfg(not(feature = "baby_jubjub_backend"))]
     #[test]
     fn test_wincode_serialize_matches_embedded_layout() {
         let encoded = wincode::serialize(&DECODE_PRECOMPUTATION_FOR_G.0).unwrap();

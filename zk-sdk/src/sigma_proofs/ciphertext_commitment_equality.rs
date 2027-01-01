@@ -10,6 +10,11 @@
 
 use {
     crate::{
+        curve::{
+            ristretto::{CompressedRistretto, RistrettoPoint},
+            scalar::Scalar,
+            traits::{IsIdentity, MultiscalarMul, VartimeMultiscalarMul},
+        },
         encryption::{
             elgamal::{ElGamalCiphertext, ElGamalKeypair, ElGamalPubkey},
             pedersen::{PedersenCommitment, PedersenOpening, G, H},
@@ -23,11 +28,6 @@ use {
         transcript::TranscriptProtocol,
     },
     merlin::Transcript,
-    solana_ed25519::{
-        ristretto::{CompressedRistretto, RistrettoPoint},
-        scalar::Scalar,
-        traits::{IsIdentity, MultiscalarMul, VartimeMultiscalarMul},
-    },
     solana_zk_sdk_pod::{sigma_proofs::PodCiphertextCommitmentEqualityProof, UNIT_LEN},
     zeroize::Zeroize,
 };
@@ -284,10 +284,15 @@ impl TryFrom<PodCiphertextCommitmentEqualityProof> for CiphertextCommitmentEqual
 }
 
 #[cfg(test)]
+// Some imports are only used by the default backend's known-answer tests.
+#[cfg_attr(feature = "baby_jubjub_backend", allow(unused_imports))]
 mod test {
     use {
         super::*,
-        crate::encryption::{elgamal::ElGamalSecretKey, pedersen::Pedersen},
+        crate::{
+            curve::identity_point_bytes,
+            encryption::{elgamal::ElGamalSecretKey, pedersen::Pedersen},
+        },
         solana_zk_sdk_pod::{
             encryption::{
                 elgamal::{PodElGamalCiphertext, PodElGamalPubkey},
@@ -366,7 +371,7 @@ mod test {
     #[test]
     fn test_ciphertext_commitment_equality_proof_identity_inputs() {
         // ElGamal public key zero (already invalid, but now checks IdentityPoint)
-        let public = ElGamalPubkey::try_from([0u8; 32].as_slice()).unwrap();
+        let public = ElGamalPubkey::try_from(identity_point_bytes().as_slice()).unwrap();
         let secret = ElGamalSecretKey::new_rand();
         let elgamal_keypair = ElGamalKeypair::new_for_tests(public, secret);
 
@@ -400,8 +405,11 @@ mod test {
         // Ciphertext and Commitment are all-zero
         let elgamal_keypair = ElGamalKeypair::new_rand();
         let message: u64 = 0;
-        let ciphertext = ElGamalCiphertext::from_bytes(&[0u8; 64]).unwrap();
-        let commitment = PedersenCommitment::from_bytes(&[0u8; 32]).unwrap();
+        let ciphertext = ElGamalCiphertext::from_bytes(
+            &[identity_point_bytes(), identity_point_bytes()].concat(),
+        )
+        .unwrap();
+        let commitment = PedersenCommitment::from_bytes(&identity_point_bytes()).unwrap();
         let opening = PedersenOpening::from_bytes(&[0u8; 32]).unwrap();
 
         let mut prover_transcript = Transcript::new_zk_elgamal_transcript(b"Test");
@@ -431,7 +439,7 @@ mod test {
         let elgamal_keypair = ElGamalKeypair::new_rand();
         let message: u64 = 0;
         let ciphertext = elgamal_keypair.pubkey().encrypt(message);
-        let commitment = PedersenCommitment::from_bytes(&[0u8; 32]).unwrap();
+        let commitment = PedersenCommitment::from_bytes(&identity_point_bytes()).unwrap();
         let opening = PedersenOpening::from_bytes(&[0u8; 32]).unwrap();
 
         let mut prover_transcript = Transcript::new_zk_elgamal_transcript(b"Test");
@@ -458,6 +466,8 @@ mod test {
         );
     }
 
+    // Known-answer vector for the default Ristretto backend.
+    #[cfg(not(feature = "baby_jubjub_backend"))]
     #[test]
     fn test_ciphertext_commitment_equality_proof_string() {
         let pubkey_str = "uO3j5FuK4OGJD8ain+4MXLU84ixomYnBI5s0pQ3X0Cs=";

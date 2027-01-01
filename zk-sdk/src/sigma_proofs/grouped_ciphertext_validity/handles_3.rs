@@ -10,6 +10,11 @@
 
 use {
     crate::{
+        curve::{
+            ristretto::{CompressedRistretto, RistrettoPoint},
+            scalar::Scalar,
+            traits::{IsIdentity, MultiscalarMul, VartimeMultiscalarMul},
+        },
         encryption::{
             elgamal::ElGamalPubkey,
             grouped_elgamal::GroupedElGamalCiphertext,
@@ -24,11 +29,6 @@ use {
         transcript::TranscriptProtocol,
     },
     merlin::Transcript,
-    solana_ed25519::{
-        ristretto::{CompressedRistretto, RistrettoPoint},
-        scalar::Scalar,
-        traits::{IsIdentity, MultiscalarMul, VartimeMultiscalarMul},
-    },
     solana_zk_sdk_pod::{sigma_proofs::PodGroupedCiphertext3HandlesValidityProof, UNIT_LEN},
     zeroize::Zeroize,
 };
@@ -356,12 +356,17 @@ impl TryFrom<PodGroupedCiphertext3HandlesValidityProof> for GroupedCiphertext3Ha
 }
 
 #[cfg(test)]
+// Some imports are only used by the default backend's known-answer tests.
+#[cfg_attr(feature = "baby_jubjub_backend", allow(unused_imports))]
 mod test {
     use {
         super::*,
-        crate::encryption::{
-            elgamal::ElGamalKeypair,
-            pedersen::{Pedersen, PedersenCommitment},
+        crate::{
+            curve::identity_point_bytes,
+            encryption::{
+                elgamal::ElGamalKeypair,
+                pedersen::{Pedersen, PedersenCommitment},
+            },
         },
         solana_zk_sdk_pod::{
             encryption::{
@@ -422,8 +427,8 @@ mod test {
     #[test]
     fn test_grouped_ciphertext_3_handles_validity_proof_edge_cases() {
         // First public key zeroed
-        let first_pubkey = ElGamalPubkey::try_from([0u8; 32].as_slice()).unwrap();
-        let second_pubkey = ElGamalPubkey::try_from([0u8; 32].as_slice()).unwrap();
+        let first_pubkey = ElGamalPubkey::try_from(identity_point_bytes().as_slice()).unwrap();
+        let second_pubkey = ElGamalPubkey::try_from(identity_point_bytes().as_slice()).unwrap();
         let third_keypair = ElGamalKeypair::new_rand();
         let third_pubkey = third_keypair.pubkey();
 
@@ -473,7 +478,7 @@ mod test {
         let third_pubkey = third_keypair.pubkey();
 
         let amount: u64 = 0;
-        let commitment = PedersenCommitment::from_bytes(&[0u8; 32]).unwrap();
+        let commitment = PedersenCommitment::from_bytes(&identity_point_bytes()).unwrap();
         let opening = PedersenOpening::from_bytes(&[0u8; 32]).unwrap();
 
         let first_handle = first_pubkey.decrypt_handle(&opening);
@@ -511,6 +516,8 @@ mod test {
         );
     }
 
+    // Known-answer vector for the default Ristretto backend.
+    #[cfg(not(feature = "baby_jubjub_backend"))]
     #[test]
     fn test_grouped_ciphertext_3_handles_validity_proof_string() {
         let first_pubkey_str = "EAbHeljb89aEvbxaq2i3T8e7kEh1iZa55G67S4aPN2U=";
